@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FakeGuard — Static File Inspector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><i class="fa-solid fa-shield-halved"></i></span>
+      <span class="brand-name">FAKEGUARD</span>
+      <span class="brand-tag">static file inspector</span>
+    </div>
+    <div class="meta"><i class="fa-solid fa-circle-info"></i> no execution &middot; static analysis only</div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Upload zone -->
+    <section class="card upload-card" id="uploadCard">
+      <div class="dropzone" id="dropzone">
+        <div class="dropzone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+        <div class="dropzone-title">Drop a file here to scan</div>
+        <div class="dropzone-sub">or click to browse &middot; .exe files only &middot; nothing is run, only inspected</div>
+        <input type="file" id="fileInput" accept=".exe" hidden>
+      </div>
+    </section>
+
+    <!-- Scanning state -->
+    <section class="card scan-card hidden" id="scanCard">
+      <div class="scan-header">
+        <div class="scan-text">Analyzing <span id="scanFilename"></span></div>
+        <div class="scan-pct" id="scanPct">0%</div>
+      </div>
+      <div class="scan-anim">
+        <div class="scan-progress" id="scanProgress"></div>
+      </div>
+      <div class="pipeline" id="pipeline"></div>
+    </section>
+
+    <!-- Verdict result -->
+    <section class="card result-card hidden" id="resultCard">
+      <div class="verdict-row">
+        <div class="verdict-badge" id="verdictBadge">SAFE</div>
+        <div class="verdict-info">
+          <div class="verdict-filename" id="verdictFilename"></div>
+          <div class="verdict-hash" id="verdictHash"></div>
+        </div>
+      </div>
+      <div class="verdict-summary" id="verdictSummary"></div>
+
+      <h3><i class="fa-solid fa-list-check"></i> Check Breakdown</h3>
+      <div class="checklist" id="checklist"></div>
+
+      <h3><i class="fa-solid fa-route"></i> Recommended Next Steps</h3>
+      <div class="next-steps" id="nextSteps"></div>
+
+      <div class="awareness-note">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span id="awarenessText"></span>
+      </div>
+
+      <button class="reset-btn" id="resetBtn"><i class="fa-solid fa-rotate-right"></i> Scan another file</button>
+    </section>
+
+    <section class="card error-card hidden" id="errorCard">
+      <div class="error-text"><i class="fa-solid fa-circle-exclamation"></i> <span id="errorText"></span></div>
+      <button class="reset-btn" id="errorResetBtn"><i class="fa-solid fa-rotate-right"></i> Try again</button>
+    </section>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

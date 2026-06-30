@@ -1,0 +1,9 @@
+# known_bad_hashes.txt
+# One SHA-256 hash per line. Lines starting with # are ignored.
+# These are placeholder/demo entries â€” replace with real reference hashes
+# (e.g. from VirusTotal or a malware sample database) for production use.
+#
+# Demo entry below matches a test file you can create yourself:
+#   echo FAKEGUARD_TEST_MALWARE > test.exe
+#   then compute its sha256 and add it here to demo a "Likely Fake" hit.
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b85
